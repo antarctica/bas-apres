@@ -491,6 +491,10 @@ class TestApRESBurst(unittest.TestCase):
 
         fin.write_header(fout)
         fout.write.assert_any_call(b'NSubBursts=1\r\n')
+
+        # Add a test for a list field
+        fout.write.assert_any_call(b'Attenuator1=26,25,26,27\r\n')
+
         fp.close()
 
     def test_write_header_reads_header_first_if_not_already_done(self):
@@ -661,8 +665,8 @@ class TestApRESBurst(unittest.TestCase):
             with open(in_file, encoding=ApRESFile.DEFAULTS['file_encoding']) as fp:
                 f = ApRESBurst(fp)
                 f.read_header()
-                self.assertTrue(isinstance(f.timestamp, datetime.datetime))
-                self.assertEqual(f.timestamp, test_time)
+                self.assertTrue(isinstance(f.time_stamp, datetime.datetime))
+                self.assertEqual(f.time_stamp, test_time)
 
     def test_header_integer_conversion(self):
         test_files = [

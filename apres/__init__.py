@@ -165,12 +165,16 @@ class ApRESBurst(object):
         """
         Parse raw header lines and assign property to the ApRESBurst object
 
-        [more detail here]
+        This function checks that the line provided is valid, strips it into a name and value pair from a list of accepted parameters. Where parameters have a special value (currently only timestamp), the relevant data-type conversion is made.
 
-        Returns (param_alias, param_value) which correspond to:
+        :param str header_line: The line of text to be decoded as a name=value header parameter.
+
+        :returns:  (param_alias, param_value) which correspond to:
             param_alias : machine friendly version of header parameter name
             param_value : parsed version of the header parameter value
+        :rtype: tuple
         """
+        
         if len(header_line) == 0:
             return None
         
@@ -189,7 +193,8 @@ class ApRESBurst(object):
 
         if not param_name in DAT_FILE_PROPERTIES:
             if self.DEFAULTS['forgive']:
-                # TODO: deal with incorrect header here
+                warnings.warn(f"Invalid header key {param_name}, assigning value as string")
+                self._add_immutable_attribute(param_name, param_value)
                 return
             else:
                 raise KeyError(f"Invalid header key {param_name}.")
@@ -216,7 +221,6 @@ class ApRESBurst(object):
                     param_value.append(value)
 
             param_value = value_list
-            pass
 
         else:
             if param_type == "int":
@@ -225,9 +229,7 @@ class ApRESBurst(object):
                 param_value = float(param_value)
 
         # Parse special value if available 
-        param_value = ApRESBurst.parse_special_parameter(
-            param_name, param_value
-        )
+        param_value = ApRESBurst.parse_special_parameter(param_name, param_value)
 
         # Get alias name
         param_alias = DAT_FILE_PROPERTIES[param_name]["alias"]
@@ -265,13 +267,6 @@ class ApRESBurst(object):
         # Parse Time Stamp
         if parameter.lower() == "time stamp":
             return datetime.datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
-        
-        # elif parameter == "TxAnt":
-        #     return [int(v) for v in value.split(",")]
-
-        # elif parameter == "RxAnt":
-        #     return [int(v) for v in value.split(",")]#
-
         else:
             return value
         

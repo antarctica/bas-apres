@@ -1,6 +1,6 @@
 {
     "Time stamp" : {
-        "alias" : "timestamp",
+        "alias" : "time_stamp",
         "type" : "datetime",
         "format" : "%Y-%m-%d %H:%M:%S",
         "example" : "2014-10-06 08:43:52",
@@ -472,6 +472,48 @@
         "type" : "int",
         "example" : 0,
         "description" : "DDS ramp control bit.",
+        "valid_source" : ["measured"]
+    },
+    "StartFreq" : {
+        "alias" : "StartFreq",
+        "type"  : "float",
+        "example" : 200000000,
+        "description" : "Start frequency of the chirp in Hertz, as calculated by the VM2.",
+        "valid_source" : ["measured"]
+    },
+    "StopFreq" : {
+        "alias" : "StopFreq",
+        "type"  : "float",
+        "example" : 400000000,
+        "description" : "Stop frequency of the chirp in Hertz, as calculated by the VM2.",
+        "valid_source" : ["measured"]
+    },
+    "FreqStepUp" : {
+        "alias" : "FreqStepUp",
+        "type"  : "float",
+        "example" : 5000,
+        "description" : "Frequency step in Hertz for the positive-going DDS ramp.",
+        "valid_source" : ["measured"]
+    },
+    "FreqStepDn" : {
+        "alias" : "FreqStepDN",
+        "type"  : "float",
+        "example" : 5000,
+        "description" : "Frequency step in Hertz for the negative-going DDS ramp.",
+        "valid_source" : ["measured"]
+    },
+    "TStepUp" : {
+        "alias" : "TStepUp",
+        "type"  : "float",
+        "example" : 2.50000e-5,
+        "description" : "Time step in seconds for the positive-going DDS ramp.",
+        "valid_source" : ["measured"]
+    },
+    "TStepDn" : {
+        "alias" : "TStepDn",
+        "type"  : "float",
+        "example" : 2.50000e-5,
+        "description" : "Time step in seconds for the negative-going DDS ramp.",
         "valid_source" : ["measured"]
     }
 }
